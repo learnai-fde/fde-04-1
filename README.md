@@ -4,9 +4,9 @@ Reference implementation for **FDE Module 04.1 (Agent Trajectory Evals & Regress
 
 ## What This Covers
 
-- **Multi-step trajectory evaluation:** Scores ordered and unordered expected tool sequences, enforces zero-tolerance forbidden-tool checks, and checks tool-call budgets.
-- **Judge calibration verification:** Measures agreement between automated judge verdicts and human-labeled calibration samples before trusting suite scores.
-- **CI regression gates:** Blocks releases on safety violations, uncalibrated judges, threshold misses, or baseline regressions with a non-zero CLI exit code.
+- **Strict trajectory & budget evaluation:** Checks exact ordered sequences or unordered required-tool counts across successful (`succeeded=True`) calls, enforces `max_tool_calls` limits, fails cases with failed tool calls, and treats any forbidden tool call as a safety violation.
+- **Judge calibration & suite validation:** Measures agreement against human-labeled calibration samples and validates gate thresholds, baselines, and suite/run ID consistency.
+- **CI regression gates & CLI:** Blocks releases on safety violations, uncalibrated judges, threshold misses, or baseline regressions, returning exit code `1` from the CLI when blocked.
 
 ## Setup & Running Tests
 
