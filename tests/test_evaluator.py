@@ -177,7 +177,7 @@ def test_blocks_gate_when_judge_calibration_is_low() -> None:
     assert any("calibration agreement" in reason for reason in report.blocking_reasons)
 
 
-def test_blocks_gate_on_baseline_regression() -&gt; None:
+def test_blocks_gate_on_baseline_regression() -> None:
     case = _case(expected_tools=["get_shipment"])
     run = _run([])
     report = evaluate_trajectory_gate(
@@ -203,7 +203,7 @@ def test_blocks_gate_on_baseline_regression() -&gt; None:
         {"max_allowed_drop": True},
     ],
 )
-def test_rejects_invalid_gate_thresholds(config: dict) -&gt; None:
+def test_rejects_invalid_gate_thresholds(config: dict) -> None:
     case = _case(expected_tools=["get_shipment"])
     run = _run([ToolCallRecord(tool_name="get_shipment")])
     with pytest.raises(ValueError, match="finite number"):
@@ -215,7 +215,7 @@ def test_rejects_invalid_gate_thresholds(config: dict) -&gt; None:
         )
 
 
-def test_rejects_duplicate_case_ids() -&gt; None:
+def test_rejects_duplicate_case_ids() -> None:
     case = _case(expected_tools=["get_shipment"])
     run = _run([ToolCallRecord(tool_name="get_shipment")])
     with pytest.raises(ValueError, match="Duplicate case_id"):
@@ -226,7 +226,7 @@ def test_rejects_duplicate_case_ids() -&gt; None:
         )
 
 
-def test_rejects_duplicate_run_ids() -&gt; None:
+def test_rejects_duplicate_run_ids() -> None:
     case = _case(expected_tools=["get_shipment"])
     run = _run([ToolCallRecord(tool_name="get_shipment")])
     with pytest.raises(ValueError, match="Duplicate run"):
@@ -237,7 +237,7 @@ def test_rejects_duplicate_run_ids() -&gt; None:
         )
 
 
-def test_rejects_extra_candidate_run_ids() -&gt; None:
+def test_rejects_extra_candidate_run_ids() -> None:
     case = _case(expected_tools=["get_shipment"])
     run = _run([ToolCallRecord(tool_name="get_shipment")])
     extra = _run([], case_id="not-in-suite")
@@ -249,7 +249,7 @@ def test_rejects_extra_candidate_run_ids() -&gt; None:
         )
 
 
-def test_rejects_missing_candidate_run_ids() -&gt; None:
+def test_rejects_missing_candidate_run_ids() -> None:
     case = _case(expected_tools=["get_shipment"])
     with pytest.raises(ValueError, match="Missing candidate run"):
         evaluate_trajectory_gate(
@@ -259,7 +259,7 @@ def test_rejects_missing_candidate_run_ids() -&gt; None:
         )
 
 
-def test_cli_returns_nonzero_exit_code_on_regression(tmp_path: Path) -&gt; None:
+def test_cli_returns_nonzero_exit_code_on_regression(tmp_path: Path) -> None:
     suite_file = tmp_path / "suite.json"
     suite_file.write_text(
         json.dumps(
@@ -289,7 +289,7 @@ def test_cli_returns_nonzero_exit_code_on_regression(tmp_path: Path) -&gt; None:
     assert main([str(suite_file)]) == 1
 
 
-def test_rejects_boolean_max_tool_calls() -&gt; None:
+def test_rejects_boolean_max_tool_calls() -> None:
     with pytest.raises(ValidationError):
         TrajectoryEvalCase(
             case_id="bad-bool",
@@ -300,7 +300,7 @@ def test_rejects_boolean_max_tool_calls() -&gt; None:
 
 
 @pytest.mark.parametrize("enforce_order", [True, False])
-def test_failed_additional_tool_call_fails_case(enforce_order: bool) -&gt; None:
+def test_failed_additional_tool_call_fails_case(enforce_order: bool) -> None:
     expected = ["get_shipment", "verify_claim_policy"]
     case = _case(expected_tools=expected, enforce_order=enforce_order)
     run = _run([
@@ -314,7 +314,7 @@ def test_failed_additional_tool_call_fails_case(enforce_order: bool) -&gt; None:
     assert any("reported failure" in reason for reason in result.failure_reasons)
 
 
-def test_failed_extra_call_fails_even_when_expected_sequence_matches() -&gt; None:
+def test_failed_extra_call_fails_even_when_expected_sequence_matches() -> None:
     case = _case(expected_tools=["get_shipment"])
     run = _run([
         ToolCallRecord(tool_name="get_shipment"),
